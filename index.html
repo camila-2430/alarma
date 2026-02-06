@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Alarma de 30 Minutos</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background: #f0f2f5; }
+        #timer { font-size: 5rem; font-weight: bold; color: #1a73e8; }
+        button { padding: 10px 20px; font-size: 1.2rem; cursor: pointer; border-radius: 8px; border: none; background: #34a853; color: white; }
+    </style>
+</head>
+<body>
+
+    <div id="timer">30:00</div>
+    <br>
+    <button onclick="iniciarAlarma()">Activar Temporizador</button>
+    
+    <audio id="sonidoAlarma" src="alarma.mp3"></audio>
+
+    <script>
+        let tiempoRestante = 30 * 60;
+        let audio = document.getElementById("sonidoAlarma");
+
+        function iniciarAlarma() {
+            // El navegador bloquea sonidos automáticos; se requiere una interacción inicial.
+            setInterval(actualizarCronometro, 1000);
+            alert("Temporizador iniciado. Sonará cada 30 minutos.");
+        }
+
+        function actualizarCronometro() {
+            let minutos = Math.floor(tiempoRestante / 60);
+            let segundos = tiempoRestante % 60;
+
+            document.getElementById("timer").innerText = 
+                `${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+
+            if (tiempoRestante <= 0) {
+                audio.play();
+                tiempoRestante = 30 * 60; // Reinicio automático
+            } else {
+                tiempoRestante--;
+            }
+        }
+    </script>
+</body>
+</html>
